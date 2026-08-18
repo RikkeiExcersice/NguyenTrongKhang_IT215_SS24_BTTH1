@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.6.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/megamart-rbac
+plugins: anyio-4.14.2
+collecting ... collected 11 items
+
+tests/test_rbac_cors.py::test_staff_bi_chan_o_system_settings 
+[TEST] STAFF -> /system/settings => 403 | {'error': 'Permission Denied'}
+PASSED
+tests/test_rbac_cors.py::test_admin_duoc_phep_o_system_settings [TEST] ADMIN -> /system/settings => 200 | {'message': 'Truy cập thành công vào cấu hình hệ thống', 'requested_by_role': 'ADMIN', 'system_config': {'max_login_attempts': 5, 'session_timeout_minutes': 30, 'maintenance_mode': False}}
+PASSED
+tests/test_rbac_cors.py::test_hr_duoc_phep_o_salary_modify [TEST] HR -> /salary/modify => 200
+PASSED
+tests/test_rbac_cors.py::test_staff_bi_chan_o_salary_modify [TEST] STAFF -> /salary/modify => 403 | {'error': 'Permission Denied'}
+PASSED
+tests/test_rbac_cors.py::test_ca_ba_role_duoc_phep_o_profile [TEST] ADMIN -> /profile => 200
+[TEST] HR -> /profile => 200
+[TEST] STAFF -> /profile => 200
+PASSED
+tests/test_rbac_cors.py::test_thieu_header_role_bi_chan [TEST] (no header) -> /system/settings => 403 | {'error': 'Permission Denied'}
+PASSED
+tests/test_rbac_cors.py::test_role_khong_hop_le_bi_chan [TEST] HACKER -> /profile => 403 | {'error': 'Permission Denied'}
+PASSED
+tests/test_rbac_cors.py::test_cors_tu_domain_hop_le_duoc_chap_nhan 
+[CORS TEST] Origin=https://internal.megamart.com => status=200 Access-Control-Allow-Origin=https://internal.megamart.com
+PASSED
+tests/test_rbac_cors.py::test_cors_tu_domain_gia_mao_bi_tu_choi [CORS TEST] Origin=https://evil-attacker.xyz => status=200 Access-Control-Allow-Origin=None
+PASSED
+tests/test_rbac_cors.py::test_cors_preflight_domain_gia_mao_bi_tu_choi [CORS TEST] Preflight Origin=https://evil-attacker.xyz => status=400 Access-Control-Allow-Origin=None
+PASSED
+tests/test_rbac_cors.py::test_cors_preflight_domain_hop_le_duoc_chap_nhan [CORS TEST] Preflight Origin=https://internal.megamart.com => status=200 Access-Control-Allow-Origin=https://internal.megamart.com
+PASSED
+
+============================== 11 passed in 0.36s ==============================
